@@ -1,0 +1,11 @@
+Flask
+flask-cors
+requests
+python-dotenv
+langchain-core
+langchain-google-genai
+# ML stack: trains/serves the Kc and ET0 models (see backend/ml/)
+scikit-learn
+pandas
+numpy
+joblib
