@@ -25,7 +25,7 @@ function ResultCard({ result }) {
         {stat('Per hectare', `${(result.net_irrigation_litres_per_ha || 0).toLocaleString()} L`)}
         {stat('Per hectare', `${(result.net_irrigation_cubic_meters_per_ha || 0).toLocaleString()} m³`)}
         {stat('Crop need ETc', `${result.etc_mm} mm`)}
-        {stat(`Kc (${inp.kc_source === 'fao56_table' ? 'FAO-56' : 'estimated'})`, inp.kc)}
+        {stat(`Kc (${inp.kc_source === 'ml_model' ? 'FAO-56 model' : 'estimated'})`, inp.kc)}
         {stat('ET₀ (forecast)', `${inp.et0_mm} mm`)}
         {stat('Rainfall', `${inp.rainfall_mm} mm`)}
         {stat('Avg temp', `${inp.temperature_c} °C`)}
@@ -33,9 +33,9 @@ function ResultCard({ result }) {
       </Grid>
       <Divider sx={{ my: 1 }} />
       <Typography variant="caption" color="text.secondary">
-        {inp.data_source === 'forecast'
-          ? `Live ${result.days}-day forecast (ET₀ from Open-Meteo)`
-          : '📊 Historical average (forecast unavailable)'}
+        {inp.data_source === 'forecast+ml'
+          ? `Live ${result.days}-day forecast (ET₀ from ML model)`
+          : '📊 Typical ET₀ (forecast unavailable)'}
         {result.suitability && result.suitability.is_suitable === false
           ? ` · ⚠️ ${result.suitability.message}` : ''}
       </Typography>
